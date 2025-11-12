@@ -1,15 +1,16 @@
-import { IsString, IsOptional, IsBoolean } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsBoolean } from 'class-validator';
 
 export class UpdateTaskDto {
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Task title' })
   @IsString()
   title?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Task description' })
   @IsString()
   description?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Task completed' })
   @IsBoolean()
   completed?: boolean;
 }
