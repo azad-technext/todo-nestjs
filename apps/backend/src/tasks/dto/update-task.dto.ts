@@ -12,6 +12,11 @@ export class UpdateTaskDto {
   @IsString()
   description?: string;
 
+  @ApiPropertyOptional({ example: 'Task category' })
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
+
   @ApiPropertyOptional({ example: 'Task completed' })
   @IsOptional()
   @IsBoolean()

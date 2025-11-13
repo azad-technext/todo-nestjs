@@ -15,11 +15,17 @@ export class TasksService {
   }
 
   async findAllTasks() {
-    return this.prisma.task.findMany({ orderBy: { createdAt: 'desc' } });
+    return this.prisma.task.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: { owner: true, category: true, comments: true },
+    });
   }
 
   async findOneTask(id: string) {
-    return this.prisma.task.findUnique({ where: { id } });
+    return this.prisma.task.findUnique({
+      where: { id },
+      include: { category: true, comments: true },
+    });
   }
 
   async updateTask(id: string, data: UpdateTaskDto, user: User) {

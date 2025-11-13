@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:turbo": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --turbo",
     "dev:backend": "npm run start:dev --workspace=@todo/backend",
     "dev:frontend": "npm run dev --workspace=@todo/frontend",
     "build": "npm run build:shared && npm run build:backend && npm run build:frontend",

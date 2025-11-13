@@ -6,6 +6,11 @@ export class CreateTaskDto {
   @IsString()
   title: string;
 
+  @ApiPropertyOptional({ example: 'Task category' })
+  @IsOptional()
+  @IsString()
+  categoryId?: string;
+
   @ApiPropertyOptional({ example: 'Task description' })
   @IsOptional()
   @IsString()
