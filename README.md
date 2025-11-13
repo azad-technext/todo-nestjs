@@ -1,98 +1,234 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Todo App Monorepo
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A modern, full-stack task management application built as a monorepo with NestJS backend and Next.js frontend.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🚀 Features
 
-## Description
+- **Authentication & Authorization**: JWT-based authentication with role-based access control (Admin, User, Viewer)
+- **Task Management**: Complete CRUD operations for tasks with ownership tracking
+- **Modern UI**: Responsive design with Tailwind CSS and shadcn/ui components
+- **Real-time Updates**: Optimistic updates with TanStack Query
+- **Form Validation**: Client and server-side validation with Zod and React Hook Form
+- **Toast Notifications**: User feedback with Sonner toast library
+- **Type Safety**: Full TypeScript support with shared types between frontend and backend
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 📁 Project Structure
 
-## Project setup
-
-```bash
-$ npm install
+```
+todo-nestjs/
+├── apps/
+│   ├── backend/          # NestJS backend API
+│   │   ├── src/
+│   │   ├── prisma/       # Database schema and migrations
+│   │   └── package.json
+│   └── frontend/         # Next.js frontend application
+│       ├── app/          # App router pages
+│       ├── components/   # Reusable UI components
+│       ├── lib/          # Utilities and API client
+│       └── package.json
+├── packages/
+│   └── shared/           # Shared types and interfaces
+│       ├── src/
+│       └── package.json
+└── package-root.json     # Monorepo root package.json
 ```
 
-## Compile and run the project
+## 🛠️ Tech Stack
+
+### Backend
+- **NestJS** - Progressive Node.js framework
+- **Prisma** - Next-generation ORM
+- **PostgreSQL** - Relational database
+- **JWT** - Authentication
+- **Swagger** - API documentation
+- **bcrypt** - Password hashing
+
+### Frontend
+- **Next.js 14** - React framework with App Router
+- **TanStack Query** - Data fetching and caching
+- **React Hook Form** - Form management
+- **Zod** - Schema validation
+- **Tailwind CSS** - Utility-first CSS
+- **shadcn/ui** - UI component library
+- **Lucide React** - Icon library
+- **Sonner** - Toast notifications
+
+## 📋 Prerequisites
+
+- Node.js 18+ 
+- PostgreSQL database
+- npm or yarn package manager
+
+## 🔧 Installation
+
+1. **Clone the repository**
+   ```bash
+   cd todo-nestjs
+   ```
+
+2. **Copy the root package.json**
+   ```bash
+   mv package-root.json package.json
+   ```
+
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+4. **Set up environment variables**
+
+   Backend (.env in apps/backend/):
+   ```bash
+   cp apps/backend/.env.example apps/backend/.env
+   ```
+   Update the DATABASE_URL with your PostgreSQL connection string.
+
+   Frontend (.env.local in apps/frontend/):
+   ```bash
+   cp apps/frontend/.env.local.example apps/frontend/.env.local
+   ```
+
+5. **Set up the database**
+   ```bash
+   # Generate Prisma client
+   cd apps/backend
+   npx prisma generate
+   
+   # Run migrations
+   npx prisma migrate dev
+   
+   # (Optional) Seed the database
+   npm run prisma:seed
+   ```
+
+## 🚀 Running the Application
+
+### Development Mode
+
+From the root directory:
 
 ```bash
-# development
-$ npm run start
+# Run both frontend and backend
+npm run dev
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+# Or run separately:
+npm run dev:backend   # Backend on http://localhost:3001
+npm run dev:frontend  # Frontend on http://localhost:3000
 ```
 
-## Run tests
+### Production Build
 
 ```bash
-# unit tests
-$ npm run test
+# Build all applications
+npm run build
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Or build separately:
+npm run build:backend
+npm run build:frontend
 ```
 
-## Deployment
+## 📚 API Documentation
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+Once the backend is running, you can access the Swagger API documentation at:
+```
+http://localhost:3001/api
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 🔑 User Roles
 
-## Resources
+The application supports three user roles:
 
-Check out a few resources that may come in handy when working with NestJS:
+- **ADMIN**: Full access to all features, can delete any task
+- **USER**: Can create, read, and update their own tasks
+- **VIEWER**: Can only view tasks (read-only access)
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## 🧪 Testing
 
-## Support
+### Default Test Users
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+If you run the seed script, the following test users will be created:
 
-## Stay in touch
+- Admin: `admin@example.com` / `password123`
+- User: `user@example.com` / `password123`
+- Viewer: `viewer@example.com` / `password123`
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 📱 Features Overview
 
-## License
+### Authentication
+- User registration with email and password
+- Secure login with JWT tokens
+- Persistent sessions with localStorage
+- Protected routes and API endpoints
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Task Management
+- Create new tasks with title and optional description
+- Mark tasks as completed/incomplete
+- Edit task details
+- Delete tasks (Admin only)
+- Real-time UI updates
+- Ownership tracking
+
+### User Interface
+- Responsive design for mobile and desktop
+- Dark mode support (CSS variables)
+- Loading states and error handling
+- Toast notifications for user feedback
+- Modern, clean UI with animations
+
+## 🔄 Database Schema
+
+### User Model
+```prisma
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  tasks     Task[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+```
+
+### Task Model
+```prisma
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  completed   Boolean  @default(false)
+  owner       User?    @relation(fields: [ownerId], references: [id])
+  ownerId     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🐛 Known Issues
+
+- Some ESLint warnings about setState in useEffect (can be safely ignored)
+- Tailwind v4 CSS warnings (backward compatible)
+
+## 💡 Future Enhancements
+
+- [ ] Add task categories/tags
+- [ ] Implement task priority levels
+- [ ] Add due dates and reminders
+- [ ] Implement team collaboration features
+- [ ] Add task comments and attachments
+- [ ] Implement search and filter functionality
+- [ ] Add data export functionality
+- [ ] Implement real-time updates with WebSockets

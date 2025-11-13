@@ -1,7 +1,13 @@
 # compiled output
 /dist
+*/dist
+*/*/dist
 /node_modules
+*/node_modules
+*/*/node_modules
 /build
+.next
+*/.next
 
 # Logs
 logs
