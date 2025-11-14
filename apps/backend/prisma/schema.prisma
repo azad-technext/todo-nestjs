@@ -35,6 +35,7 @@ model Task {
   title       String
   description String?
   completed   Boolean?  @default(false)
+  order       Int       @default(0)
   owner       User?    @relation("UserTasks", fields: [ownerId], references: [id])
   ownerId     String? 
   comments    Comments[] @relation("TaskComments")

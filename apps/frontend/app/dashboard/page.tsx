@@ -97,6 +97,11 @@ export default function DashboardPage() {
     },
   });
 
+  const reorderMutation = useMutation({
+    mutationFn: (taskIds: string[]) => api.patch("/tasks/reorder", { taskIds }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tasks"] }),
+  });
+
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
 
@@ -110,7 +115,7 @@ export default function DashboardPage() {
         // Here you could send the new order to the backend
         console.log("Tasks reordered", reorderedTasks);
         // For now, just trigger a refetch
-        queryClient.invalidateQueries({ queryKey: ["tasks"] });
+        reorderMutation.mutate(reorderedTasks.map((task) => task.id));
       }
     }
   };

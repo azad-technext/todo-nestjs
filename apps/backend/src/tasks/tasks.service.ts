@@ -3,6 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { Role, User } from '@prisma/client';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { UpdateTaskOrderDto } from './dto/update-tasks-order.dto';
 
 @Injectable()
 export class TasksService {
@@ -16,7 +17,7 @@ export class TasksService {
 
   async findAllTasks() {
     return this.prisma.task.findMany({
-      orderBy: { createdAt: 'desc' },
+      orderBy: { order: 'asc' },
       include: { owner: true, category: true, comments: true },
     });
   }
@@ -40,6 +41,19 @@ export class TasksService {
       where: { id },
       data: data,
     });
+  }
+
+  async updateTasksOrder(data: UpdateTaskOrderDto) {
+    const transactions = data.taskIds.map((id, index) =>
+      this.prisma.task.updateMany({
+        where: { id },
+        data: { order: index },
+      }),
+    );
+
+    await this.prisma.$transaction(transactions);
+
+    return { success: true };
   }
 
   async deleteTask(id: string, user: User) {

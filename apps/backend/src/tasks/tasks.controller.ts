@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
   Put,
   UseGuards,
@@ -18,6 +19,7 @@ import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { RolesGuard } from 'src/common/guards/roles.guard';
 import { ApiTags } from '@nestjs/swagger';
 import { ApiOperation } from '@nestjs/swagger';
+import { UpdateTaskOrderDto } from './dto/update-tasks-order.dto';
 
 @ApiTags('Tasks')
 @Controller('tasks')
@@ -44,6 +46,13 @@ export class TasksController {
   @Roles(Role.ADMIN, Role.USER)
   createTask(@Body() data: CreateTaskDto, @CurrentUser() user: User) {
     return this.tasksService.createTask(data, user);
+  }
+
+  @Patch('reorder')
+  @ApiOperation({ summary: 'Update tasks order' })
+  @Roles(Role.ADMIN, Role.USER)
+  updateTasksOrder(@Body() data: UpdateTaskOrderDto) {
+    return this.tasksService.updateTasksOrder(data);
   }
 
   @Put(':id')
